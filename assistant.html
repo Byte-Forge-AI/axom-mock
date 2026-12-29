@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AxomMock Tutor – AI practice assistant for the Assam Police written test</title>
+<meta name="description" content="An AI practice tutor that runs in your browser with your own model key. It gives AxomMock practice questions, checks your answers and shows your score by section. Not an official site.">
+<link rel="canonical" href="https://assam.chewd.study/assistant.html">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="tutor.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">Axom<span>Mock</span></a>
+  <a class="lang" href="index.html" style="text-decoration:none;color:inherit">Mock tests</a>
+</header>
+<main class="wrap">
+  <h1>Practice tutor</h1>
+  <p class="sub">An AI tutor for the Assam Police written test. It uses only the 500 practice questions of this site. It runs in your browser with the AI model and key that you select. AxomMock is not an official site.</p>
+
+  <div class="card" id="practice-score" aria-live="polite">
+    <h2 style="margin-top:0">Practice score</h2>
+    <p><b data-score>0 correct of 0 answered</b> <button class="btn ghost" data-reset type="button" style="margin-left:8px">Reset</button></p>
+    <table hidden><thead><tr><th>Section</th><th>Correct</th></tr></thead><tbody data-rows></tbody></table>
+    <p class="note">The score is in this page only. It is lost when you close the page.</p>
+  </div>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the AxomMock tutor</h2>
+  <p>Ask for practice questions, give your answers, and the tutor checks them with the answers of this site.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+  <div class="card">
+    <h2 style="margin-top:0">For other agents</h2>
+    <p>This is an open agentic website. Agent network: <a href="axommock_tutor.network.json">axommock_tutor.network.json</a>. Manifest: <a href="agent-manifest.json">agent-manifest.json</a>. Network URL: <code>https://assam.chewd.study/axommock_tutor</code></p>
+  </div>
+  <p class="note"><a href="legal.html">Terms, privacy and contact</a></p>
+</main>
+</body>
+</html>

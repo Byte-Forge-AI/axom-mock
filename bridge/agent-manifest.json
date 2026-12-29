@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "axommock_tutor"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

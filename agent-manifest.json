@@ -1,0 +1,85 @@
+{
+  "brand": "AxomMock Assistant",
+  "networks": [
+    {
+      "name": "axommock_tutor",
+      "front_man": "axommock_tutor_agent",
+      "hocon": "./axommock_tutor.network.json",
+      "description": "Practise for the Assam Police written test: get questions, check your answers, see your score by section.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "exam-practice",
+        "assamese"
+      ],
+      "sample_queries": [
+        "How many mock tests are on this site, and is it an official site?",
+        "Give me 3 reasoning questions from mock test 2.",
+        "For question 1 of mock test 1 my answer is B. Is it correct?",
+        "Find questions about simple interest.",
+        "What is my practice score? Which section is weak?",
+        "What is the cut-off mark this year, and can you book my exam slot?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "axommock_tutor",
+    "front_man": "axommock_tutor_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b6e4f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "axommock_tutor",
+        "front_man": "axommock_tutor_agent",
+        "aliases": [
+          "axommock_tutor",
+          "axommock_tutor_agent"
+        ],
+        "url": "axommock_tutor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_facts",
+      "list_questions",
+      "search_questions",
+      "check_answer",
+      "get_practice_score",
+      "reset_practice_score"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "axommock_tutor",
+      "front_man": "axommock_tutor_agent",
+      "aliases": [
+        "axommock_tutor",
+        "axommock_tutor_agent"
+      ],
+      "url": "axommock_tutor"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
